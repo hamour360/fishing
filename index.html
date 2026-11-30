@@ -4988,7 +4988,6 @@ function vAnimate(res,slot,k){
     m.style.left="60%";m.style.top="-30%";w.appendChild(m);
     setTimeout(function(){m.style.top="50%"},40);
     if(res.intercepted===true){defFireBomb(w,m,true,function(){setTimeout(finish,1100)});return}
-    if(res.intercepted===false)defFireBomb(w,m,false,function(){});
     setTimeout(function(){
       m.remove();boomSound(4);
       var fx=nukeFx();
@@ -5009,7 +5008,6 @@ function vAnimate(res,slot,k){
   w.appendChild(ms);
   var dl2=Math.sqrt(dxp*dxp+dyp*dyp)||1,eX2=X-dxp/dl2*30*100/w.offsetWidth,eY2=Y-dyp/dl2*30*100/w.offsetHeight;
   if(res.intercepted===true){defFire(w,ms,eX2,eY2,true,function(){setTimeout(finish,1100)});return}
-  if(res.intercepted===false)defFire(w,ms,eX2,eY2,false,function(){});
   else setTimeout(function(){ms.style.left=eX2+"%";ms.style.top=eY2+"%"},40);
   setTimeout(function(){
     ms.remove();boomSound(WPOW[k]||1);
