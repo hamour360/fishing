@@ -4943,6 +4943,8 @@ var VBUSY=false,VBT=null;
 function vFree(){VBUSY=false;if(VBT){clearTimeout(VBT);VBT=null}}
 function vFire(slot,k){
   var W=WEAPONS[k];
+  var vsx=(V.ships||[]).filter(function(x){return x.owned&&x.hp>=vMax(x)*0.1&&(W.all||x.slot===slot)});
+  if(!vsx.length){closeM();toast("هذه السفينة محطمة");return}
   if(VBUSY){toast("انتظر انتهاء الهجوم الحالي");return}
   VBUSY=true;VBT=setTimeout(function(){VBT=null;VBUSY=false},12000);
   ac();
