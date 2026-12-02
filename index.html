@@ -3328,7 +3328,7 @@ function drawProfile(){
   var dav=P.avatar||(typeof AVATARS!=="undefined"?AVATARS[0]:"");
   a.style.backgroundImage=dav?"url('"+dav+"')":"";
   if(pp)pp.style.display=dav?"none":"block";
-  try{var pcv=a.parentNode,hh=pcv&&pcv.parentNode,hf=$("hfr");if(hh&&!hf){hf=document.createElement("div");hf.id="hfr";hf.className="hfr";hh.appendChild(hf)}if(hf)hudFrame(a,pcv,hf,S.frame,dav,1)}catch(e){}
+  try{var pcv=a.parentNode,hh=pcv&&pcv.parentNode,hf=$("hfr");if(hh&&!hf){hf=document.createElement("div");hf.id="hfr";hf.className="hfr";hh.appendChild(hf)}if(hf&&!($("scene")&&$("scene").classList.contains("vis")))hudFrame(a,pcv,hf,S.frame,dav,1)}catch(e){}
   nn.innerHTML=esc(P.name||"");
   nn.style.display=P.name?"block":"none";fitTxt(nn,3.8,17);
   var bd=$("avbadge"),fr=S.freq||0;
@@ -4719,7 +4719,7 @@ function visSkin(){
   av.style.backgroundImage=V.avatar?"url('"+V.avatar+"')":"";
   var vf=$("vfr");if(!vf){vf=document.createElement("div");vf.id="vfr";vf.className="vfr";fr.appendChild(vf)}hudFrame(av,av,vf,V.frame,V.avatar,1);
   sc.classList.add("vis");
-  if(!window.__vso&&window.MutationObserver){window.__vso=1;new MutationObserver(function(){sc.classList.toggle("vis",$("wh").classList.contains("visit"))}).observe($("wh"),{attributes:true,attributeFilter:["class"]})}
+  if(!window.__vso&&window.MutationObserver){window.__vso=1;new MutationObserver(function(){var vv=$("wh").classList.contains("visit");sc.classList.toggle("vis",vv);if(!vv)try{drawProfile()}catch(e){}}).observe($("wh"),{attributes:true,attributeFilter:["class"]})}
 }
 function visBgCss(v,ruin){var k=v.bg;if(k&&v.bg_until_ms&&Number(v.bg_until_ms)<=Date.now()+v.off)k=null;
   if(ruin)return ruinBg();
