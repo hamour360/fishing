@@ -3202,7 +3202,7 @@ function storeScreen(tab){
     Object.keys(WEAPONS).filter(function(t){return WEAPONS[t].def}).forEach(function(t){var W=WEAPONS[t];h+="<button class='ccard stc' data-w='"+t+"'>"+ownB(S.weapons[t]||0)+"<img src='"+W.img+"' alt='' style='width:56px;height:56px;object-fit:contain'><span>"+W.name+"</span><small>"+n(W.ruby)+" <img class='cn' src='"+RBY()+"' alt='' style='width:16px;height:16px;vertical-align:middle'></small></button>"});
 
     ["blue","gold"].forEach(function(k){var D=SHD[k],on=shAct(SH,SH&&SH.off)&&SH.kind===k;h+="<button class='ccard stc' data-sh='"+k+"'><img src='"+SHIMG[k]+"' alt='' style='width:56px;height:56px;object-fit:contain'>"+(on?"<i class='sht' data-sh='"+k+"' style='font-style:normal;font-size:.8em;font-weight:900;color:#c0392b;direction:ltr'>"+shRem(Number(SH.until_ms)-(Date.now()+SH.off))+"</i>":"")+"<span>"+D.name+"</span><small>"+n(D.ruby)+" <img class='cn' src='"+RBY()+"' alt='' style='width:16px;height:16px;vertical-align:middle'></small></button>"});
-    h+="</div><p class='empty' style='margin-top:8px'>تُستهلك تلقائيًا عند صدّ المنارة الدفاعية للصواريخ (VIP 1 فما فوق). لا تصدّ القنبلة الذرية ولا رسالة التفجير.</p>";
+    h+="</div>";
   }else if(STORETAB==="repair"){
     h+="<div class='sec'>المصلحين</div><div class='cgrid' style='justify-content:center'>";
     Object.keys(REPAIRERS).forEach(function(t){var R=REPAIRERS[t];h+="<button class='ccard stc' data-r='"+t+"'>"+ownB(S.rep[t]||0)+"<img src='"+R.img+"' alt='' style='width:56px;height:56px;object-fit:contain'><span>"+R.name+"</span><small>"+(R.ruby?n(R.ruby)+" <img class='cn' src='"+RBY()+"' alt='' style='width:16px;height:16px;vertical-align:middle'>":n(R.price)+" ذهب")+"</small></button>"});
