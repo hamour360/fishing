@@ -3783,12 +3783,14 @@ function atkLive(){
   }catch(e){atkLive.on=false}
 }
 function atkIn(r){ATKQ.push(r);clearTimeout(ATKT);ATKT=setTimeout(atkFlush,500)}
+var NUKEBUSY=0,NUKEMS=1000;
 function atkFlush(){
   var q=ATKQ;ATKQ=[];if(!q.length)return;
   var k=q[0].weapon,W=WEAPONS[k]||{name:"سلاح"},own=!$("wh").classList.contains("on");
+  if(W.all){if(Date.now()<NUKEBUSY)return;NUKEBUSY=Date.now()+9000}
   function done(nm){
     toast((nm?nm+" ":"لاعب ")+"يهاجمك بـ"+W.name);
-    setTimeout(function(){try{syncNow(true)}catch(e){}},own?(W.all?6900:1800):300);if(k==="msgbomb")setTimeout(ownSignLoad,own?7500:1500);
+    setTimeout(function(){try{syncNow(true)}catch(e){}},own?(W.all?NUKEMS+3900:1800):300);if(k==="msgbomb")setTimeout(ownSignLoad,own?7500:1500);
   }
   var nm="";
   var go=function(){
@@ -3799,7 +3801,7 @@ function atkFlush(){
     if(W.all){
       var m=document.createElement("img");m.className="msl nuke";m.src=W.img;m.alt="";m.style.left="60%";m.style.top="-30%";st.appendChild(m);
       setTimeout(function(){m.style.top="50%"},40);
-      setTimeout(function(){m.remove();boomSound(4);var fx=nukeFx();setTimeout(function(){nukeFlash(function(){fx.remove()})},3000)},1500);
+      setTimeout(function(){m.remove();boomSound(4);var fx=nukeFx();setTimeout(function(){nukeFlash(function(){fx.remove();try{if(!ruined(S)){S.ruinUntil=Date.now()+172800000;applyBgCss()}}catch(e){}})},NUKEMS)},1500);
     }else{
       slots.forEach(function(sl,j){
         var b=els[sl]&&els[sl].b;if(!b)return;
@@ -5177,7 +5179,7 @@ function vAnimate(res,slot,k){
       setTimeout(function(){
         nukeFlash(function(){fx.remove();w.classList.add("ruin")});
         setTimeout(finish,1300);
-      },3000);
+      },NUKEMS);
     },1560);
     return;
   }
