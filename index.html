@@ -380,7 +380,8 @@ img.bgic{width:64px;height:64px;object-fit:cover;object-position:center 62%;bord
 .box.dark.mini h2{font-size:14px;margin:0 0 4px}
 .box.dark.mini .opt{height:48px;padding:0 10px;margin-top:9px;font-size:15px;line-height:48px}
 .wh .sec{background:var(--edge);color:#fff;padding:10px 14px;font-weight:700;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
-.wh .row.shp{justify-content:flex-start;gap:10px}
+.wh .row.shp{justify-content:flex-start;gap:10px} .fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:6px 8px}.wh .fgrid .row.shp{flex-direction:column!important;align-items:center;justify-content:flex-start;gap:6px;padding:10px 4px 8px;margin:0;text-align:center;min-width:0;height:auto}.wh .fgrid .row.shp .ic{width:100%!important;min-width:0!important;max-width:84px;height:56px;display:flex;align-items:center;justify-content:center}.wh .fgrid .row.shp .ic img,.wh .fgrid .row.shp .ic svg{max-width:100%;max-height:100%;object-fit:contain}.wh .fgrid .row.shp .tx{text-align:center;font-size:.85em;line-height:1.35;min-width:0}
+
 .wh .row .tx{flex:1}
 .wh .row small{display:block;opacity:.75;font-size:.8em}
 .wh .row .ic{width:44px;text-align:center;font-size:1.6em}
@@ -6165,13 +6166,13 @@ function whFill(r){
   var h="<div class='whn'><span>سعة المخزن · مستوى "+n(lv)+"</span><b>"+n(used)+" / "+n(cap)+"</b></div><div class='whpb'><i style='width:"+pc+"%'></i></div>";
   if(r&&r.up!==undefined){S.whUp=r.up||null;if(r.server_ms)S.upSk=Number(r.server_ms)-Date.now();if(r.next_min!=null)S.whNext=Number(r.next_min)}
   if(S.whUp)h+="<div class='whmx' style='margin-top:6px'>جارٍ ترقية المخزن إلى مستوى "+n(Number(S.whUp.to))+" — المتبقي: <b id='whcd'>"+upFmt(upLeft(S.whUp))+"</b></div><button class='whup' id='whs'>تجاوز · <span id='whrb'>"+upRub(upLeft(S.whUp))+"</span> 💎</button>";
-  else if(r&&r.next_cost!=null){h+="<button class='whup"+(S.coins<Number(r.next_cost)?" off":"")+"' id='whu'>ترقية المخزن إلى "+n(Number(r.next_cap))+" · <img class='cn' src='"+COINIMG+"' alt='' style='width:14px;vertical-align:-2px'> "+n(Number(r.next_cost))+" · "+upMin(r.next_min)+"</button>"}
+  else if(r&&r.next_cost!=null){h+="<button class='whup"+(S.coins<Number(r.next_cost)?" off":"")+"' id='whu'>ترقية</button>"}
   else if(r)h+="<div class='whmx'>مخزنك في أعلى مستوى</div>";
   b.innerHTML=h;
   var u=$("whu");
   if($("whs"))$("whs").onclick=function(){upSkip("wh")};
   if(u)u.onclick=function(){
-    ask("ترقية المخزن إلى مستوى "+n(lv+1)+"؟ تصبح السعة "+n(Number(r.next_cap))+" ويُخصم "+n(Number(r.next_cost))+" ذهب. تستغرق "+upMin(r.next_min)+" ولا يمكن إلغاؤها بعد البدء، وتبقى السعة الحالية إلى أن تنتهي.","ترقية",function(){
+    ask("ترقية المخزن؟ سيُخصم "+n(Number(r.next_cost))+" ذهب.","ترقية",function(){
       window.api("upgrade_warehouse",{}).then(function(st){applyServer(st);save();render();toast("بدأت ترقية المخزن");wh(1)}).catch(srvErr);
     });
   };
@@ -6182,7 +6183,7 @@ function wh(tab){
     "<div class='whbar' id='whb'></div>";
   {
     h+="<button class='big"+(merchantOn()?" on":"")+"' id='trd'>"+trdText()+"</button>";
-    if(keys.length)keys.forEach(function(x){var F=FISH[x];h+="<button class='row shp' data-f='"+x+"'><span>›</span><span class='tx'>"+F.name+"<br>"+n(S[F.key])+" قطعة</span><span class='ic'>"+fishIco(x)+"</span></button>"});
+    if(keys.length){h+="<div class='fgrid'>";keys.forEach(function(x){var F=FISH[x];h+="<button class='row shp' data-f='"+x+"'><span class='ic'>"+fishIco(x)+"</span><span class='tx'>"+F.name+"<br>"+n(S[F.key])+" قطعة</span></button>"});h+="</div>"}
     else h+="<p class='empty'>المستودع فارغ. أرسل قواربك للصيد.</p>";
     h+="<div class='foot'><button id='sa'>بيع الكل</button><button id='mk'>السوق</button></div><button class='big' id='bkb' style='margin-bottom:12px'>رجوع</button>";
   }
