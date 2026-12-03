@@ -905,6 +905,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #syncdot{display:none!important}
 .nukebar{top:calc(var(--u,4px)*29.2)!important;left:3%;right:3%}
 .frame .hudcol{top:calc(var(--u,4px)*37.4)!important}
+.scene.vis .frame .hudcol .hbw.rfw{display:block!important}.frame .hb#hb_ref{font-size:calc(var(--u,4px)*6.4);padding-bottom:calc(var(--u,4px)*.6)}.frame .hb#hb_ref.spin{animation:rfspin .8s linear infinite;pointer-events:none}@keyframes rfspin{to{transform:rotate(360deg)}}
 .rfx::before,.rfx::after,.rfxl{display:none!important;animation:none!important}
 
 .frame .vhome{display:none;position:absolute;right:calc(var(--u,4px)*2);top:calc(var(--u,4px)*3.6);z-index:30}
@@ -1661,6 +1662,7 @@ html body .scene .wh.fb.on:has(#rks){padding-bottom:0!important}
     <div class="hbw hbh vhome"><button class="hb" id="hb_home" aria-label="العودة إلى محيطي">🏠</button></div>
     <div class="hudcol">
       <div class="hbw"><button class="hb giftbtn" id="giftbtn" aria-label="الهدايا">🎁</button><img class="nstar giftstar" id="giftstar" alt=""></div>
+      <div class="hbw rfw"><button class="hb" id="hb_ref" aria-label="تحديث">↻</button></div>
     </div>
   </div>
   <button class="nkfold" id="nkfold" aria-label="طيّ شريط التفجير">◀</button>
@@ -6424,6 +6426,12 @@ function fitTxt(el,maxU,zoneU){if(!el)return;var sc=$("scene"),u=(sc?sc.clientWi
 function fitAll(){fitTxt($("coins"),4.6,19);fitTxt($("ruby"),4.6,14.6);fitTxt($("pname"),3.8,17);fitTxt($("pbadge"),3.4,9)}
 window.addEventListener("resize",fitAll);
 $("hb_home").onclick=function(){try{vStop()}catch(e){}$("wh").className="wh";closeM()};
+$("hb_ref").onclick=function(){
+  var b=this;if(b.classList.contains("spin"))return;b.classList.add("spin");
+  if($("scene").classList.contains("vis")&&typeof V!=="undefined"&&V&&V.user_id){
+    window.api("visit_ocean",{p_user:V.user_id}).then(function(v2){V.ships=v2.ships;V.ruin_until_ms=v2.ruin_until_ms;V.off=Number(v2.server_ms)-Date.now();if(v2.bg!==undefined){V.bg=v2.bg;V.bg_until_ms=v2.bg_until_ms}if($("wh").classList.contains("visit"))renderVisit();toast("تم التحديث")}).catch(function(e){srvErr(e)}).then(function(){setTimeout(function(){b.classList.remove("spin")},600)});
+  }else{try{save()}catch(e){}setTimeout(function(){location.reload()},250)}
+};
 $("rbplus").onclick=function(){toast("شراء الياقوت قريبًا…")};
 /* ===== drawer chat (public + friends) ===== */
 var DC={open:false,tab:"pub",peer:null,after:0,t:null,key:0};
