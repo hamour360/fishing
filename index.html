@@ -6430,7 +6430,7 @@ $("hb_ref").onclick=function(){
   var b=this;if(b.classList.contains("spin"))return;b.classList.add("spin");
   if($("scene").classList.contains("vis")&&typeof V!=="undefined"&&V&&V.user_id){
     window.api("visit_ocean",{p_user:V.user_id}).then(function(v2){V.ships=v2.ships;V.ruin_until_ms=v2.ruin_until_ms;V.off=Number(v2.server_ms)-Date.now();if(v2.bg!==undefined){V.bg=v2.bg;V.bg_until_ms=v2.bg_until_ms}if($("wh").classList.contains("visit"))renderVisit();toast("تم التحديث")}).catch(function(e){srvErr(e)}).then(function(){setTimeout(function(){b.classList.remove("spin")},600)});
-  }else{try{save()}catch(e){}setTimeout(function(){location.reload()},250)}
+  }else{window.api("game_state",{}).then(function(st){applyServer(st);save();render();try{vipSync()}catch(e){}toast("تم التحديث")}).catch(function(e){srvErr(e)}).then(function(){setTimeout(function(){b.classList.remove("spin")},600)})}
 };
 $("rbplus").onclick=function(){toast("شراء الياقوت قريبًا…")};
 /* ===== drawer chat (public + friends) ===== */
