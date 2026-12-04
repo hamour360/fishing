@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>هامور 360</title>
 <style>
 :root{--bg:#f3e7cf;--ink:#2b2118;--panel:#f6e6c4;--edge:#6b4423;--acc:#b5462a;--gold:#e3a72f;
@@ -223,6 +223,7 @@ body{font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,serif;color:v
 .scene.vis .frame .vname{display:flex}
 .scene.vis .frame #vav{display:block}
 .frame .vname span{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 4px}
+html,body{touch-action:manipulation}
 .scene.vis .frame .rubybox,.scene.vis .frame .orb,.scene.vis .frame .shipbtn,.scene.vis .frame .giftbtn,.scene.vis .frame .giftstar,.scene.vis .frame .pname,.scene.vis .frame #av,.scene.vis .frame .pmenu,.scene.vis .frame .fishbtn,.scene.vis .frame .num:not(.vname){display:none!important}
 .frame .vcov{display:none}
 .scene.vis .frame .vcov{display:block;position:absolute;left:21.5%;top:12%;width:75%;height:83%;clip-path:polygon(0 0,95.6% 0,95.6% 17%,100% 17%,100% 95%,91.3% 95%,91.3% 100%,0 100%);background:repeating-linear-gradient(90deg,#0000 0 3px,#0000000d 3px 6px),linear-gradient(180deg,#33200f,#27180c 55%,#2d1b0e);pointer-events:none}
@@ -1225,7 +1226,15 @@ html body .scene #wback:active{transform:scale(.94);filter:none}
 .wh.pop:has(.mk-gift) .dg .lp i{color:#6b4423;font-style:normal;font-weight:900}
 .wh.pop:has(.mk-gift) .dg .lp.ok{background:radial-gradient(#e3f2cf,#b9d89a);border-color:#3f7f3a}
 .wh.pop:has(.mk-gift) .dg .lp.nx{box-shadow:0 0 0 3px #f2b21a,inset 0 0 0 2px #e8c27a}
-.wh.pop:has(.mk-gift) .dg .lp.dim{opacity:.55} .tkp0{display:none} .wh.pop:has(.tkl) .sec{color:#ffd166;text-align:center;font-weight:900;padding:14px 56px 8px;font-size:1.05em} .wh.pop:has(.tkl) .lbn{color:#cfe0f5;padding:8px 12px;text-align:center} .tkl{display:flex;flex-direction:column;gap:8px;padding:10px 4px} .tkr{display:flex;align-items:center;gap:8px;border-radius:12px;background:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(195,220,245,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 10px #0005,inset 0 1px 0 #ffffff55;color:#fff;padding:9px 11px} .tkr.ok{background:linear-gradient(rgba(120,220,110,.3),rgba(60,150,60,.1));border-color:#8fe08a} .tkr.done{opacity:.55} .tkr .tkt{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px} .tkr .tkt b{font-weight:900;font-size:.95em;text-shadow:0 1px 2px #0008} .tkr .tkt small{color:#cfe0f5;font-weight:700} .tkr .tkp{height:7px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden} .tkr .tkp i{display:block;height:100%;background:linear-gradient(#7be376,#2f9a2a)} .tkr .tkn{font-weight:900;color:#ffd166;min-width:36px;text-align:center} .tkr .tkd{font-weight:900;color:#8fe08a;white-space:nowrap} .tkr button{background:linear-gradient(#ffb93f,#f08a14 55%,#d96a06);border:2px solid #ffe0a0;border-radius:8px;color:#fff;font:inherit;font-weight:900;padding:6px 12px;text-shadow:0 1px 2px #6a2d00;cursor:pointer} .tkr button:disabled{opacity:.6}
+.wh.pop:has(.mk-gift) .dg .lp.dim{opacity:.55}
+.tpop{position:absolute;transform:translateX(-50%);width:max-content;box-sizing:border-box;z-index:60;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:94%;max-height:60%;overflow-y:auto;padding:7px;background:linear-gradient(rgba(26,30,38,.8),rgba(10,13,18,.8));border:2px solid #d9a93a;border-radius:13px;box-shadow:0 0 0 1px #4a2a00,0 6px 20px #000a,inset 0 1px 0 #ffffff26;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);direction:rtl;animation:popin .15s ease-out}
+.tpop .tt{position:relative;width:50px;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:inherit}
+.tpop .ti{display:flex;align-items:center;justify-content:center;width:50px;height:50px;box-sizing:border-box;border-radius:10px;background:linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.05));border:1px solid rgba(195,220,245,.5);box-shadow:0 2px 6px #0006,inset 0 1px 0 #ffffff55;padding:3px;overflow:hidden}
+.tpop .tt img{width:100%;height:100%;object-fit:contain}
+.tpop .tt b{position:absolute;right:-2px;top:-3px;min-width:17px;padding:0 4px;border-radius:9px;background:rgba(10,13,18,.85);border:1px solid #d9a93a;color:#ffe08a;font-size:11px;line-height:15px;text-align:center;direction:ltr}
+.tpop .tt small{color:#f6e6c4;font-size:9.5px;line-height:1.15;text-align:center;max-width:56px}
+.tpop .tt:active .ti{background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.1))}
+.tpop .te{color:#f6e6c4;padding:5px 10px;font-size:12px} .tkp0{display:none} .wh.pop:has(.tkl) .sec{color:#ffd166;text-align:center;font-weight:900;padding:14px 56px 8px;font-size:1.05em} .wh.pop:has(.tkl) .lbn{color:#cfe0f5;padding:8px 12px;text-align:center} .tkl{display:flex;flex-direction:column;gap:8px;padding:10px 4px} .tkr{display:flex;align-items:center;gap:8px;border-radius:12px;background:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(195,220,245,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 10px #0005,inset 0 1px 0 #ffffff55;color:#fff;padding:9px 11px} .tkr.ok{background:linear-gradient(rgba(120,220,110,.3),rgba(60,150,60,.1));border-color:#8fe08a} .tkr.done{opacity:.55} .tkr .tkt{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px} .tkr .tkt b{font-weight:900;font-size:.95em;text-shadow:0 1px 2px #0008} .tkr .tkt small{color:#cfe0f5;font-weight:700} .tkr .tkp{height:7px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden} .tkr .tkp i{display:block;height:100%;background:linear-gradient(#7be376,#2f9a2a)} .tkr .tkn{font-weight:900;color:#ffd166;min-width:36px;text-align:center} .tkr .tkd{font-weight:900;color:#8fe08a;white-space:nowrap} .tkr button{background:linear-gradient(#ffb93f,#f08a14 55%,#d96a06);border:2px solid #ffe0a0;border-radius:8px;color:#fff;font:inherit;font-weight:900;padding:6px 12px;text-shadow:0 1px 2px #6a2d00;cursor:pointer} .tkr button:disabled{opacity:.6}
 .wh.pop .mailtabs button{white-space:nowrap;font-size:.62em!important;padding-left:2px!important;padding-right:2px!important;min-width:0}
 /* ===== HUD glass v2 (mockup) ===== */
 .frame .pc{left:calc(var(--u,4px)*.3);top:calc(var(--u,4px)*3.7);width:calc(var(--u,4px)*52);aspect-ratio:710/325}
@@ -1618,6 +1627,7 @@ html body .scene .wh.fb.on:has(#rks){padding-bottom:0!important}
 <input id="apw" type="password" placeholder="كلمة السر (6 أحرف على الأقل)" autocomplete="current-password">
 <button id="alog">تسجيل الدخول</button>
 <button id="asig" class="alt">إنشاء حساب جديد</button>
+<button id="agoo" type="button" style="background:#fff;color:#222;border:1px solid #c9c9c9;margin-top:8px"><svg width="20" height="20" viewBox="0 0 48 48" style="vertical-align:middle;margin-left:8px" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>المتابعة بحساب جوجل</button>
 <button id="afor" type="button" style="background:none;color:#7a4a00;text-decoration:underline;font-weight:700;font-size:.95em;margin-top:6px">نسيت كلمة السر؟</button>
 </div>
 <div id="arec" style="display:none">
@@ -1730,7 +1740,7 @@ function tr(e){
   if(/fetch|network|Failed/i.test(m))return "تعذّر الاتصال بالإنترنت";
   return m||"حدث خطأ";
 }
-function showForm(){$("arec").style.display="none";$("aload").style.display="none";$("aform").style.display="block";$("aretry").style.display="none";$("alog").disabled=false;$("asig").disabled=false}
+function showForm(){$("arec").style.display="none";$("aload").style.display="none";$("aform").style.display="block";$("aretry").style.display="none";$("alog").disabled=false;$("asig").disabled=false;$("agoo").disabled=false}
 function showFail(t){$("aload").style.display="none";$("aform").style.display="none";msg(t);$("aretry").style.display="block"}
 window.api=function(name,args){
   return sb.rpc(name,args||{}).then(function(r){if(r.error)throw r.error;return r.data});
@@ -1884,9 +1894,26 @@ async function boot(){
       REC=false;cleanHash();showForm();msg("انتهت صلاحية الرابط أو استُخدم من قبل. اطلب رابطًا جديدًا.");return;
     }
     if(s.data&&s.data.session)await afterLogin(s.data.session.user);
-    else{showForm();if(RECERR){cleanHash();msg("انتهت صلاحية الرابط أو استُخدم من قبل. اطلب رابطًا جديدًا.")}}
+    else{showForm();if(RECERR){cleanHash();var go=false;try{go=sessionStorage.getItem("g_oauth")==="1"}catch(e){}msg(go?"تم إلغاء تسجيل الدخول بحساب جوجل.":"انتهت صلاحية الرابط أو استُخدم من قبل. اطلب رابطًا جديدًا.")}}try{sessionStorage.removeItem("g_oauth")}catch(e){}
   }catch(e){showFail(tr(e))}
 }
+async function googleLogin(){
+  msg("");var ua=navigator.userAgent||"";
+  try{
+    if(window.HamourApp&&typeof window.HamourApp.googleSignIn==="function"){$("agoo").disabled=true;window.HamourApp.googleSignIn();return}
+    if(/; wv\)|\bwv\b/.test(ua)){msg("تسجيل الدخول بحساب جوجل داخل التطبيق يحتاج تحديث التطبيق. سجّل بالبريد أو افتح اللعبة في المتصفح.");return}
+    $("agoo").disabled=true;try{sessionStorage.setItem("g_oauth","1")}catch(e){}
+    var r=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});
+    if(r&&r.error){msg(tr(r.error));showForm();$("agoo").disabled=false}
+  }catch(e){msg(tr(e));showForm();$("agoo").disabled=false}
+}
+window.onGoogleToken=async function(tok){
+  try{var r=await sb.auth.signInWithIdToken({provider:"google",token:tok});
+    if(r.error){msg(tr(r.error));showForm();$("agoo").disabled=false;return}
+    await afterLogin(r.data.user)}catch(e){msg(tr(e));showForm();$("agoo").disabled=false}
+};
+window.onGoogleError=function(m){msg(m||"تعذّر تسجيل الدخول بحساب جوجل");showForm();$("agoo").disabled=false};
+$("agoo").onclick=googleLogin;
 $("alog").onclick=login;$("asig").onclick=signup;$("aretry").onclick=boot;$("afor").onclick=forgot;$("anpb").onclick=saveNewPw;
 $("anp2").addEventListener("keydown",function(e){if(e.key==="Enter")saveNewPw()});
 $("apw").addEventListener("keydown",function(e){if(e.key==="Enter")login()});
@@ -2646,7 +2673,7 @@ function priceAt(ms,f){var F=FISH[f||"sardine"],h=ms/3600000+F.seed,r=0.55*sm(h/
   if(F.peak){
     var w=Math.floor(ms/604800000),t=(ms-w*604800000)/3600000,c1=6+rnd(w*2+F.seed)*72,c2=90+rnd(w*2+1+F.seed)*72,b=0,d,k,cs=[c1,c2];
     for(k=0;k<2;k++){d=Math.abs(t-cs[k]);b=Math.max(b,d<1?1:(d<5?0.5*(1+Math.cos(Math.PI*(d-1)/4)):0))}
-    r=Math.max(0.22*r,b);
+    var bs=5+10*r;return bs+(F.max-bs)*b;
   }
   return F.min+(F.max-F.min)*r}
 function priceNow(f){return Math.round(priceAt(Date.now(),f)*100)/100}
@@ -2810,7 +2837,7 @@ var AMB={bufs:{},src:null,key:null,want:null,loading:{},unl:false};
 function ambStop(){if(AMB.src){try{AMB.src.stop()}catch(e){}AMB.src=null;AMB.key=null}}
 function ambSync(){
   try{
-    var k=AMB.want,wh=$("wh"),away=!!wh&&wh.classList.contains("on")&&!wh.classList.contains("ocean")&&!wh.classList.contains("chat"),run=k&&AMB.unl&&!away&&document.visibilityState==="visible";
+    var k=AMB.want,run=k&&AMB.unl&&document.visibilityState==="visible";
     if(!run){ambStop();return}
     if(AMB.src&&AMB.key!==k)ambStop();
     var c=ac();if(!c)return;if(!c._ambH){c._ambH=1;try{c.onstatechange=function(){ambSync()}}catch(e){}}
@@ -2836,6 +2863,12 @@ function ambDuck(ms){
 function ambSet(k){AMB.want=k?"n":null;ambSync()}
 function bgvKick(){["bgvid","bgvid2"].forEach(function(id){try{var v=$(id);if(v&&v.getAttribute("src")&&v.paused&&v.offsetParent!==null)v.play().catch(function(){})}catch(e){}})}
 function ambGest(){try{if(!AC)ac();else if(AC.state!=="running")AC.resume()}catch(e){}bgvKick();AMB.unl=true;ambSync()}
+(function(){
+["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault()},{passive:false})});
+document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
+document.addEventListener("wheel",function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});
+document.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&(e.key==="+"||e.key==="-"||e.key==="="||e.key==="0"))e.preventDefault()});
+})();
 ["pointerup","touchend","click","keydown"].forEach(function(ev){document.addEventListener(ev,ambGest,{passive:true,capture:true})});
 document.addEventListener("visibilitychange",function(){ambSync();bgcRun();if(document.visibilityState==="visible")bgvKick()});
 function applyBgCss(){
@@ -4920,15 +4953,29 @@ function vMenu(slot){
   if($("vm3"))$("vm3").onclick=function(){closeM();vBgGive(slot)};
   $("vm4").onclick=closeM;
 }
+var TPOPH=null;
+function tilePopClose(){var p=$("tpop");if(p)p.remove();if(TPOPH){document.removeEventListener("pointerdown",TPOPH,true);TPOPH=null}}
+function tilePop(slot,items,emptyMsg,onPick){
+  var w=$("wh"),st=$("vstage");if(!st)return;
+  tilePopClose();
+  var bt=w.querySelector(".boat[data-v='"+slot+"']"),p=document.createElement("div"),h="";
+  p.className="tpop";p.id="tpop";
+  items.forEach(function(it){h+="<button class='tt' data-k='"+it.k+"'><span class='ti'><img src='"+it.img+"' alt=''></span><b>"+n(it.q)+"</b><small>"+it.name+"</small></button>"});
+  if(!items.length)h="<div class='te'>"+emptyMsg+"</div>";
+  p.innerHTML=h;st.appendChild(p);
+  var sr=st.getBoundingClientRect(),br=bt?bt.getBoundingClientRect():null,pw=p.offsetWidth,ph=p.offsetHeight;
+  var cx=br?br.left+br.width/2-sr.left:sr.width/2,y=br?br.top-sr.top-ph-8:8;
+  if(y<4)y=br?br.bottom-sr.top+8:4;
+  p.style.left=Math.max(pw/2+4,Math.min(sr.width-pw/2-4,cx))+"px";p.style.top=y+"px";
+  var bs=p.querySelectorAll(".tt[data-k]"),j;
+  for(j=0;j<bs.length;j++)bs[j].onclick=function(){var k=this.getAttribute("data-k");tilePopClose();onPick(k)};
+  setTimeout(function(){TPOPH=function(e){if(!p.contains(e.target))tilePopClose()};document.addEventListener("pointerdown",TPOPH,true)},50);
+}
 function vAtk(slot){
   var bl=atkBlock();if(bl){closeM();toast(bl);return}
-  $("box").className="box dark";
-  $("box").innerHTML="<h2>الذهاب الى :</h2><button class='opt' id='va1'>قنبلة ذرية</button><button class='opt' id='va2'>رسالة تفجير</button><button class='opt' id='va3'>اختيار أسلحة</button><button class='opt' id='va4'>إلغاء</button>";
-  $("modal").className="modal on";
-  $("va1").onclick=function(){closeM();if(((S.weapons||{}).nuke||0)<=0){toast("لا تملك قنبلة ذرية");return}vFire(slot,"nuke")};
-  $("va2").onclick=function(){closeM();if(((S.weapons||{}).msgbomb||0)<=0){toast("لا تملك رسالة تفجير");return}vFire(slot,"msgbomb")};
-  $("va3").onclick=function(){closeM();vPick(slot)};
-  $("va4").onclick=closeM;
+  closeM();
+  var items=Object.keys(WEAPONS).filter(function(k){return ((S.weapons||{})[k]||0)>0&&!WEAPONS[k].def&&WEAPONS[k].dmg>0}).map(function(k){return {k:k,img:WEAPONS[k].img,name:WEAPONS[k].name,q:S.weapons[k]}});
+  tilePop(slot,items,"لا تملك أسلحة. اشترِها من المتجر.",function(k){vFire(slot,k)});
 }
 function vPick(slot){
   vStop();
@@ -4997,18 +5044,17 @@ function helpCrewList(slot){
 }
 function helpRepList(slot){
   var s=(V.ships||[])[slot],mx=vMax(s);
-  var items=Object.keys(REPAIRERS).filter(function(k){return ((S.rep||{})[k]||0)>0}).map(function(k){var R=REPAIRERS[k];return {k:k,img:R.img,name:R.name+" ("+n(S.rep[k])+")",eff:R.eff}});
-  helpPop("اختر المصلح","أصلح سفينة "+esc(V.name)+" — الصحة "+n(s.hp)+" / "+n(mx),items,"لا تملك مصلحين. تجدهم في المتجر.",function(k){
+  closeM();
+  if(s.hp>=mx){toast("صحة هذه السفينة كاملة");return}
+  var items=Object.keys(REPAIRERS).filter(function(k){return ((S.rep||{})[k]||0)>0}).map(function(k){return {k:k,img:REPAIRERS[k].img,name:REPAIRERS[k].name,q:S.rep[k]}});
+  tilePop(slot,items,"لا تملك مصلحين. تجدهم في المتجر.",function(k){
     var R=REPAIRERS[k];
-    if(s.hp>=mx){toast("صحة هذه السفينة كاملة");return}
     if(HPBUSY)return;HPBUSY=true;
     window.api("help_repair",{p_target:V.user_id,p_slot:slot,p_rep:k}).then(function(res){
-      HPBUSY=false;
-      helpApply(res);
+      HPBUSY=false;helpApply(res);renderVisit();
       toast("أضاف "+R.name+" "+n(Number(res.gain))+" نقطة صحة لسفينة "+V.name);
-      vHelp(slot);
     }).catch(function(e){HPBUSY=false;srvErr(e)});
-  },slot);
+  });
 }
 function vBgGive(slot){
   vStop();
