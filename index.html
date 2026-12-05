@@ -2814,7 +2814,7 @@ function bgcRun(){
     requestAnimationFrame(f);
   })();
 }
-var BGVF={n:"assets/bg-day.mp4?v=1",t:"assets/bg-night.mp4?v=1",g:"assets/bg-dusk.mp4?v=1"};
+var BGVB={},BGVF={n:"assets/bg-day.mp4?v=1",t:"assets/bg-night.mp4?v=1",g:"assets/bg-dusk.mp4?v=1"};
 function bgvKey(){var hr=srvHour();return (hr>=7&&hr<18)?"n":(hr>=18&&hr<20)?"g":"t"}
 function bgvUrl(k){
   if(BGVF[k])return BGVF[k];
@@ -2826,7 +2826,9 @@ function bgvSet(on,k){
   var v=$(k==="r"?"bgvid2":"bgvid");if(!v)return;bgcBind(k==="r"?"bgvid2":"bgvid",k==="r"?"bgcv2":"bgcv");
   try{
     v.controls=false;
-    if(on){if(v.getAttribute("data-k")!==k){var u=bgvUrl(k);if(u){v.muted=true;v.setAttribute("data-k",k);v.src=u}}var p=v.play();if(p&&p.catch)p.catch(function(){})}
+    if(on){if(v.getAttribute("data-k")!==k){v.setAttribute("data-k",k);v.muted=true;
+      if(BGVF[k]){var rk=k;(BGVB[k]?Promise.resolve(BGVB[k]):fetch(BGVF[k]).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){BGVB[rk]=URL.createObjectURL(b);return BGVB[rk]})).then(function(u){if(v.getAttribute("data-k")===rk){v.src=u;var q=v.play();if(q&&q.catch)q.catch(function(){})}}).catch(function(){if(v.getAttribute("data-k")===rk){v.src=BGVF[rk];var q=v.play();if(q&&q.catch)q.catch(function(){})}})}
+      else{var u=bgvUrl(k);if(u)v.src=u}}var p=v.play();if(p&&p.catch)p.catch(function(){})}
     else v.pause();
   }catch(e){}
 }
@@ -3304,7 +3306,7 @@ function noiseBuf(c,dur,pw){
   return b;
 }
 var NUKEFXIMG="assets/nuke-fx.webp?v=1",NUKEBLOB=null;
-setTimeout(function(){try{fetch(MONBIRD).then(function(r){return r.ok?r.blob():null}).then(function(b){if(b)MONBLOB=URL.createObjectURL(b)}).catch(function(){})}catch(e){}try{fetch(NUKEFXIMG).then(function(r){return r.ok?r.blob():null}).then(function(b){if(b)NUKEBLOB=URL.createObjectURL(b)}).catch(function(){})}catch(e){}},6000);
+setTimeout(function(){try{fetch(MONBIRD).then(function(r){return r.ok?r.blob():null}).then(function(b){if(b)MONBLOB=URL.createObjectURL(b)}).catch(function(){})}catch(e){}try{fetch(NUKEFXIMG).then(function(r){return r.ok?r.blob():null}).then(function(b){if(b)NUKEBLOB=URL.createObjectURL(b)}).catch(function(){})}catch(e){}},12000);
 function nukeVib(){try{if(navigator.vibrate)navigator.vibrate(NUKEMS)}catch(e){}}
 function nukeFx(){nukeVib();var e=document.createElement("img");e.className="nukefx";e.alt="";e.src=(NUKEBLOB||NUKEFXIMG)+"#"+Date.now();document.body.appendChild(e);setTimeout(function(){e.remove()},4000);return e}
 (function(){function sy(b){var n=b.querySelector&&b.querySelector("img.net");if(!n||!n.getAnimations)return;n.getAnimations().forEach(function(a){if(a.animationName==="dip")try{a.startTime=0}catch(e){}})}
