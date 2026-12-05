@@ -6812,5 +6812,31 @@ setInterval(function(){if(Date.now()-lastF>20000)poll()},5000);
 setTimeout(poll,4000);
 })();
 </script>
+<script>
+/* مراقب الفيديو الخلفي: يعيد تشغيله إن توقف بعد العودة من الخلفية */
+(function(){
+var last={bgvid:{t:-1,n:0},bgvid2:{t:-1,n:0}};
+function want(id){
+  var st=document.getElementById("stage");if(!st)return false;
+  return st.classList.contains(id==="bgvid"?"vid":"vidr");
+}
+function chk(id){
+  var v=document.getElementById(id);if(!v||!v.getAttribute("src"))return;
+  var L=last[id];
+  if(document.visibilityState!=="visible"||!want(id)){L.t=-1;L.n=0;return}
+  var stuck=(v.paused||v.ended||v.currentTime===L.t);
+  L.t=v.currentTime;
+  if(!stuck){L.n=0;return}
+  L.n++;
+  try{
+    if(L.n>=3||v.error){var s=v.getAttribute("src");v.load();L.n=0}
+    v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});
+  }catch(e){}
+}
+function all(){chk("bgvid");chk("bgvid2")}
+setInterval(all,1500);
+["visibilitychange","pageshow","focus","resume"].forEach(function(ev){(ev==="focus"?window:document).addEventListener(ev,function(){setTimeout(all,200);setTimeout(all,1200)})});
+})();
+</script>
 </body>
 </html>
