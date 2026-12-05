@@ -2970,7 +2970,7 @@ function autoCollect(i,got){
   var s=S.b[i],fk=s.ft||"sardine",FF=FISH[fk],amt=cap(i);
   S[FF.key]+=amt;got[fk]=(got[fk]||0)+amt;
   if(S.ft.indexOf(FF.name)<0)S.ft.push(FF.name);
-  if(!S.first){S.first=true;S.coins+=50}
+  if(!S.first){S.first=true}
 }
 function autoTrip(i){
   busy[i]=true;place(i,BOATS[i].dock);els[i].t.className="tag hide";
