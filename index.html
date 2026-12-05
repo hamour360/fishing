@@ -260,6 +260,7 @@ img.bgic{width:64px;height:64px;object-fit:cover;object-position:center 62%;bord
 .bars .crew{display:flex;justify-content:center;gap:2px}
 .bars .crew img{width:16px;height:auto}
 .bars .crew{display:none!important}
+.boat[data-v]:not(.thief) .bars .fs,.boat[data-v]:not(.thief) .bars .pc{display:none!important}
 .det .ccard{width:69px;padding:6px 3px;font-size:.675em;gap:3px}
 .det .ccard img{width:36px}
 #vip{position:absolute;inset:0;background:rgba(5,12,20,.62);z-index:14;display:none;align-items:center;justify-content:center}
@@ -1117,7 +1118,7 @@ html body .scene #wback:active{transform:scale(.94);filter:none}
 /* v314: المستودع وسوق السفن والسوق + شبكة السفن */
 .wh.pop:has(.mk) .popc{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90' preserveAspectRatio='none'>%0A<path d='M0 55Q50 25 100 50T200 45T300 50T400 40V90H0Z' fill='%2312507f'/>%0A<path d='M0 70Q60 45 120 66T240 62T400 60V90H0Z' fill='%230d3a66'/>%0A<path d='M0 55Q50 25 100 50T200 45T300 50T400 40' fill='none' stroke='%239fd8ff' stroke-width='3' stroke-opacity='.8'/>%0A<path d='M0 70Q60 45 120 66T240 62T400 60' fill='none' stroke='%23cfeaff' stroke-width='2' stroke-opacity='.5'/></svg>") bottom center/100% 70px no-repeat,linear-gradient(#0f3558,#0a2340);border:3px solid #c9922f;color:#fff}
 .wh.pop:has(.mk) .popc::before{flex:none;display:flex;align-items:center;justify-content:center;aspect-ratio:778/128;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 778 128' preserveAspectRatio='none'>%0A<defs><linearGradient id='w' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%238a5a2c'/><stop offset='.5' stop-color='%2355341a'/><stop offset='1' stop-color='%2333200e'/></linearGradient>%0A<linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23f7d98a'/><stop offset='.5' stop-color='%23c9922f'/><stop offset='1' stop-color='%238d5f16'/></linearGradient></defs>%0A<path d='M26 12H752L772 64L752 116H26L6 64Z' fill='url(%23w)' stroke='url(%23g)' stroke-width='7' stroke-linejoin='round'/>%0A<path d='M34 22H744L760 64L744 106H34L18 64Z' fill='none' stroke='%23f0d089' stroke-opacity='.55' stroke-width='2'/>%0A<path d='M44 17H734' stroke='%23fff' stroke-opacity='.18' stroke-width='3'/>%0A<g fill='url(%23g)'><path d='M30 64l10-10 10 10-10 10z'/><path d='M748 64l-10-10-10 10 10 10z'/></g></svg>") center/100% 100% no-repeat;color:#ffd166;font-weight:900;font-size:1.55em;text-shadow:0 2px 3px #000b;padding-bottom:1%}
-.wh.pop:has(.mk-ship) .popc::before{content:"سوق السفن"}
+.wh.pop:has(.mk-ship) .popc::before{content:"سوق السفن · " var(--mkl,"1")}
 .wh.pop:has(.mk-ware) .popc::before{content:"المستودع"}
 .wh.pop:has(.mk-mkt) .popc::before{content:"السوق"}
 .wh.pop:has(.mk) .popx{top:calc(min(95vw,420px)*.1645 + 6px);left:8px;width:42px;height:42px;background:radial-gradient(circle at 35% 30%,#fffdf6,#e6dcc4);border:3px solid #6b4a1f;border-radius:50%;box-shadow:0 2px 5px #0008;color:#4a2e15;font-size:20px;font-weight:900;line-height:1;padding:0;display:flex;align-items:center;justify-content:center}
@@ -2112,7 +2113,7 @@ function applyServer(st,soft){
   if(!st)return;
   if(typeof st.server_ms==="number")SRVOFF=st.server_ms-Date.now();
   S.coins=Number(st.coins);if(st.ruby!==undefined)S.ruby=Number(st.ruby);if(st.frame!==undefined)S.frame=st.frame||null;if(st.vpts!==undefined)S.vpts=Number(st.vpts);if(st.auto){var ak=Object.keys(st.auto).filter(function(k){return FISH[k]});if(ak.length)setTimeout(function(){toast("الصياد الذهبي أحضر أثناء غيابك: "+ak.map(function(k){return n(st.auto[k])+" "+FISH[k].name}).join("، "))},900)}S.level=st.level;if(st.plevel!==undefined){S.plevel=Number(st.plevel);S.pts=Number(st.pts||0)}S.first=!!st.first_trip;
-  if(st.public_id!==undefined)S.pid=st.public_id;
+  if(st.public_id!==undefined)S.pid=st.public_id;if(st.first_trip!==undefined)S.first=!!st.first_trip;
   if(st.friend_req!==undefined){S.freq=Number(st.friend_req||0);if(typeof drawProfile==="function")drawProfile()}
   if(st.bgs!==undefined){S.bgq=st.bgs||{};S.bgs=Object.keys(S.bgq).filter(function(k){return S.bgq[k]>0&&(typeof BGS==='undefined'||!BGS||BGS[k])})}
   if(st.bg!==undefined){S.bg=st.bg||null;S.bgUntil=Number(st.bg_until_ms||0);if(typeof BGS!=="undefined"&&BGS&&typeof applyBgCss==="function")applyBgCss()}
@@ -2412,16 +2413,16 @@ function buy(t){
   if(S.coins<T.price){toast("رصيدك لا يكفي");return}
   window.api("buy_ship",{p_type:t}).then(function(st){
     if(st.stored){applyServer(st);render();shopUI();toast("لا يوجد مكان في المحيط، أُرسلت "+T.name+" إلى المخزن");return}
-    var slot=st.slot;busy[slot]=false;applyServer(st);skin(slot);place(slot,BOATS[slot].dock);render();shopUI();toast("اشتريت "+T.name);
+    var slot=st.slot;busy[slot]=false;applyServer(st);skin(slot);place(slot,BOATS[slot].dock);render();shopUI();toast("تم شراء السفينة");
   }).catch(srvErr);
 }
 function shopUI(){
-  var w=$("wh"),h="<i class='mk mk-ship'></i><header><span>سوق السفن</span><span class='cbx'><img class='cn' src='"+COINIMG+"' alt=''> "+n(S.coins)+"</span><button id='whx' aria-label='إغلاق'>✕</button></header>";
+  var w=$("wh");w.style.setProperty("--mkl",'"'+(S.level||1)+'"');var h="<i class='mk mk-ship'></i><header><span>سوق السفن</span><span class='cbx'><img class='cn' src='"+COINIMG+"' alt=''> "+n(S.coins)+"</span><button id='whx' aria-label='إغلاق'>✕</button></header>";
   h+="<div class='stab'><button data-t='mk'"+(SHOPTAB==="mk"?" class='on'":"")+">السوق</button><button data-t='st'"+(SHOPTAB==="st"?" class='on'":"")+">المخزن</button></div>";
   if(SHOPTAB==="st"){stoUI(w,h);return}
   if(S.level>=SHIPS.length)h+="<div class='row shp' id='lvmax' style='justify-content:center;cursor:default'><b style='font:inherit;font-size:1.5em;font-weight:900;letter-spacing:.35em;padding-left:.35em;color:#e0b24a;text-shadow:0 1px 2px #000a,0 0 8px #e0b24a66'>MAX</b></div>";
   else if(S.mkUp)h+="<div class='row shp' id='lvp' style='cursor:default'><button class='lvbar' id='mks' style='border:0;font:inherit;cursor:pointer;white-space:nowrap;margin:0 6px'>تجاوز · <span id='mkrb'>"+upRub(upLeft(S.mkUp))+"</span> 💎</button><span class='tx' style='white-space:nowrap;flex:1'>جارٍ توسيع السوق<small style='white-space:nowrap'><b id='mkcd'>"+upFmt(upLeft(S.mkUp))+"</b> متبقية</small></span><span class='ic'>🏗️</span></div>";
-  else h+="<button class='row shp' id='lv'><span>›</span><span class='tx'>توسعة السوق"+(S.level<SHIPS.length?"<span class='lvbar"+(S.coins>=lvCost()?"":" off")+"'>ترقية</span>":"")+"<small>"+n(lvCost())+" ذهب · المدة "+upMin(S.mkNext)+"</small></span><span class='ic'>🏗️</span></button>";
+  else h+="<button class='row shp' id='lv'><span>›</span><span class='tx'>توسعة السوق"+(S.level<SHIPS.length?"<span class='lvbar"+(S.coins>=lvCost()?"":" off")+"'>ترقية</span>":"")+"<small>"+n(lvCost())+" ذهب</small></span><span class='ic'>🏗️</span></button>";
   h+="<div class='sec'>السفينة للبيع</div><div class='sgrid'>";
   function cmpP(p){return p>=1e9?(p/1e9)+"B":p>=1e6?(p/1e6)+"M":p>=1e3?(p/1e3)+"K":String(p)}
   SHIPS.forEach(function(s,k){
@@ -2542,11 +2543,11 @@ function levelInfo(){
   if(S.mkUp){toast("توسعة السوق جارية بالفعل");return}
   var c=lvCost();
   $("box").className="box dark";
-  $("box").innerHTML="<h2>توسعة السوق</h2><dl><dt>تكلفة التوسعة: </dt><dd>"+n(c)+" ذهب</dd><dt>المدة: </dt><dd>"+upMin(S.mkNext)+"</dd><dt>لديك: </dt><dd>"+n(S.coins)+" ذهب</dd></dl><button class='opt' id='lu'>ترقية</button><button class='opt' id='lc'>إلغاء</button>";
+  $("box").innerHTML="<h2>توسعة السوق</h2><dl><dt>تكلفة التوسعة: </dt><dd>"+n(c)+" ذهب</dd><dt>لديك: </dt><dd>"+n(S.coins)+" ذهب</dd></dl><button class='opt' id='lu'>ترقية</button><button class='opt' id='lc'>إلغاء</button>";
   $("modal").className="modal on";
   $("lu").onclick=function(){
     if(S.coins<c){closeM();toast("رصيدك لا يكفي للترقية");return}
-    ask("هل تؤكد توسعة السوق بـ "+n(c)+" ذهب؟ تستغرق "+upMin(S.mkNext)+" ولا يمكن إلغاؤها بعد البدء.","تأكيد",function(){
+    ask("هل تؤكد توسعة السوق بـ "+n(c)+" ذهب؟","تأكيد",function(){
       window.api("upgrade_level",{}).then(function(st){applyServer(st);render();shopUI();toast("بدأت توسعة السوق")}).catch(srvErr);
     });
   };
@@ -5301,12 +5302,13 @@ function tribeView(id){
       "<div class='ln2'><span class='lb'>المستوى: <span class='vo'>"+n(lvl)+"</span></span><span class='lb'>الترتيب: <span class='vo'>"+n(t.rank||1)+"</span></span><span class='lb'>الأعضاء: <span class='vo'>"+n(t.members)+"/"+n(cap)+"</span></span></div>"+
       "<div class='ln2'><span class='lb'>التبرع: <span class='vo' dir='ltr'>"+n(don)+"/"+n(goal)+"</span></span></div>"+
       "<div class='dbar'><i style='width:"+pc+"%'></i></div>"+
-      "<div class='ln2'><span class='lb'>شيخ القبيلة:</span><span class='tvb'>"+esc(t.leader_name||"")+"</span></div>"+
+      "<div class='ln2'><span class='lb'>شيخ القبيلة:</span><button class='lk tvb' id='tvld'>"+esc(t.leader_name||"")+"</button></div>"+
       "<div class='ln2'><span class='lb'>تصريح القبيلة:</span></div>"+
       "<div class='dsc'>"+esc(t.description||"")+"</div>"+
       "<div class='tborn'></div></div><div style='padding:0 12px'>"+act+"<button class='big pb' id='tvbk' style='margin-top:8px'>رجوع</button></div>";
     $("whx").onclick=function(){w.className="wh"};
     tbViewBind(w,id);
+    if($("tvld"))$("tvld").onclick=function(){tribeVisit(t.leader_id)};
     $("tvbk").onclick=function(){rankScreen("tribe")};
     if($("tvmy"))$("tvmy").onclick=tribeScreen;
     if($("tvsd"))$("tvsd").onclick=function(){tribeSendReq(t.id,function(){tribeView(id)})};
@@ -5346,7 +5348,7 @@ function tribeScreen(){
       "<div class='ln2'><span class='lb'>التبرع: <span class='vo' dir='ltr'>"+n(don)+"/"+n(goal)+"</span></span></div>"+
       "<div class='ln2'><button class='lk' id='tbdn'>تبرع</button></div>"+
       "<div class='dbar'><i style='width:"+pc+"%'></i></div>"+
-      "<div class='ln2'><span class='lb'>شيخ القبيلة:</span><span class='tvb'>"+esc((t.role==="leader"&&S.profile&&S.profile.name)||t.leader_name||"")+"</span></div>"+
+      "<div class='ln2'><span class='lb'>شيخ القبيلة:</span><button class='lk tvb' id='tvld'>"+esc((t.role==="leader"&&S.profile&&S.profile.name)||t.leader_name||"")+"</button></div>"+
       "<div class='ln2'><span class='lb'>تصريح القبيلة:</span>"+(t.role==="leader"?"<button class='lk' id='tbsd'>تغيير</button>":"")+"</div>"+
       "<div class='dsc'>"+esc(t.description||"")+"</div>"+
       "<div class='tborn'></div><div class='tborn'></div>"+
@@ -5360,6 +5362,7 @@ function tribeScreen(){
     $("tbed").onclick=function(){tribeEmblems(t)};
     if($("tbsd"))$("tbsd").onclick=function(){tribeStatement(t)};
     $("tbrk").onclick=function(){RK.focus=t.id;RK.focusRank=Number(t.rank||0);rankScreen("tribe")};
+    if($("tvld"))$("tvld").onclick=function(){tribeVisit(t.leader_id)};
     $("tbex").onclick=function(){tribeLeave(t)};
     if($("tbdl"))$("tbdl").onclick=function(){tribeDelete(t)};
     tbBind(w);
@@ -5430,14 +5433,21 @@ function tbViewTabs(act){
 }
 function tbViewBind(w,vid){var bs=w.querySelectorAll(".tbtabs [data-tab]"),i;for(i=0;i<bs.length;i++)bs[i].onclick=function(){var k=this.getAttribute("data-tab");if(this.className==="on")return;if(k==="data")tribeView(vid);else tribeMembers(vid)}}
 function tbBind(w){var bs=w.querySelectorAll(".tbtabs [data-tab]"),i;for(i=0;i<bs.length;i++)bs[i].onclick=function(){var k=this.getAttribute("data-tab");if(this.className==="on")return;if(k==="data")tribeScreen();else if(k==="members")tribeMembers();else if(k==="msg")tribeMessages();else if(k==="mon")tribeMonster();else if(k==="priv")tribePrivate();else toast("قريبًا…")}}
+var TVGO=false;
+function tribeVisit(uid,back){
+  if(!uid||TVGO)return;
+  if(window.CU&&CU.id===uid){profileScreen();return}
+  if(!window.api){toast("هذه الميزة في النسخة الأونلاين");return}
+  TVGO=true;window.api("visit_ocean",{p_user:uid}).then(function(v){TVGO=false;visitScreen(v,"tribe")}).catch(function(e){TVGO=false;srvErr(e)});
+}
 function tribeMemberMenu(r,meRole){
   var b=$("box");b.className="box dark";
   var h="<h2>"+esc(r.name)+(r.role==="leader"?" 👑":"")+"</h2>";
   if(meRole==="leader"&&!r.is_me)h+="<button class='opt' id='tmm1'>التنازل بالقيادة</button><button class='opt del' id='tmk'>طرد من القبيلة</button>";
-  h+="<button class='opt' id='tmm2'>"+(r.is_me?"ملفي الشخصي":"عرض اللاعب")+"</button><button class='opt' id='tmm0'>إلغاء</button>";
+  h+="<button class='opt' id='tmm2'>"+(r.is_me?"ملفي الشخصي":"زيارة المحيط")+"</button><button class='opt' id='tmm0'>إلغاء</button>";
   b.innerHTML=h;$("modal").className="modal on";
   $("tmm0").onclick=closeM;
-  $("tmm2").onclick=function(){closeM();if(r.is_me){profileScreen();return}playerMenu({user_id:r.user_id,name:r.name,is_me:false},function(){tribeMembers()})};
+  $("tmm2").onclick=function(){closeM();if(r.is_me){profileScreen();return}tribeVisit(r.user_id)};
   if($("tmk"))$("tmk").onclick=function(){
     b.innerHTML="<h2>طرد من القبيلة</h2><p>هل تريد طرد <b>"+esc(r.name)+"</b> من القبيلة؟ سيخرج منها فورًا.</p><button class='opt del' id='tmk1'>تأكيد الطرد</button><button class='opt' id='tmk0'>إلغاء</button>";
     $("tmk0").onclick=closeM;
@@ -5505,7 +5515,7 @@ function tribeMembers(vid){
     frame(h);
     var bs=w.querySelectorAll(".tdr[data-i]"),j;
     var meRole="member";rows.forEach(function(r){if(r.is_me)meRole=r.role});
-    if(!vid)for(j=0;j<bs.length;j++)bs[j].onclick=function(){tribeMemberMenu(rows[Number(this.getAttribute("data-i"))],meRole)};
+    for(j=0;j<bs.length;j++)bs[j].onclick=function(){var r=rows[Number(this.getAttribute("data-i"))];if(!vid&&meRole==="leader"&&!r.is_me)tribeMemberMenu(r,meRole);else tribeVisit(r.user_id)};
   }).catch(function(e){srvErr(e);if(vid)tribeView(vid);else tribeScreen()});
 }
 var TM={timer:0,last:0};
@@ -5698,7 +5708,7 @@ function tribePrivate(){
           $("pvy").disabled=true;
           window.api(x.api,{}).then(function(st){
             closeM();var slot=st.slot;busy[slot]=false;applyServer(st);skin(slot);place(slot,BOATS[slot].dock);render();
-            toast("اشتريت "+T.name);tribePrivate();
+            toast("تم شراء السفينة");tribePrivate();
           }).catch(function(e){closeM();srvErr(e)});
         };
       };
@@ -6415,7 +6425,7 @@ $("vbuyS").onclickOld=function(){
   if(this.classList.contains("own")){toast("تملك هذه السفينة بالفعل");return}
   if((S.ruby||0)<1000){toast("ياقوتك لا يكفي، تحتاج 1,000 ياقوتة");return}
   window.api("buy_private_ship",{p_type:"dragon"}).then(function(st){
-    var slot=st.slot;busy[slot]=false;applyServer(st);skin(slot);place(slot,BOATS[slot].dock);render();$("vip").classList.remove("on");toast("اشتريت سفينة التنين الذهبي")
+    var slot=st.slot;busy[slot]=false;applyServer(st);skin(slot);place(slot,BOATS[slot].dock);render();$("vip").classList.remove("on");toast("تم شراء السفينة")
   }).catch(srvErr)
 };
 
@@ -6643,6 +6653,129 @@ setTimeout(dcPlace,300);setTimeout(dcPlace,1500);
 $("chdot").src=STARIMG;$("dctst").src=STARIMG;$("dctp").src=STARIMG;stars();
 
 window.__ready=true;
+</script>
+<script>
+/* شرح اللاعب الجديد */
+(function(){
+var TD=null,fadeEl=null,nameEl=null,sawMk=false,faded=false,holdUntil=0,fillSent=false,saleSeen=false,busyName=false;
+var st=document.createElement("style");
+st.textContent="#tutd{position:fixed;inset:0;z-index:99990;pointer-events:none;direction:rtl}"+
+"#tutd .tb{position:fixed;background:rgba(0,0,0,.74);pointer-events:auto}"+
+"#tutd .tr{position:fixed;border:3px solid #ffd36a;border-radius:16px;box-shadow:0 0 14px #ffd36a;animation:tutp 1s ease-in-out infinite;pointer-events:none}"+
+"@keyframes tutp{50%{box-shadow:0 0 26px 4px #ffd36a;border-color:#fff2bf}}"+
+"#tutd .tbub{position:fixed;max-width:min(80vw,330px);background:linear-gradient(#17497f,#0e2f58);color:#fff;border:2px solid #c9922f;border-radius:14px;padding:10px 14px;font:700 15px/1.5 inherit;text-align:center;box-shadow:0 4px 14px #000a;pointer-events:none}"+
+"#tutd .tbub i{display:block;font-style:normal;font-size:26px;line-height:1;margin-top:2px}"+
+"#tutf{position:fixed;inset:0;z-index:99995;background:#000;opacity:0;transition:opacity .45s;pointer-events:auto}"+
+"#tutn{position:fixed;inset:0;z-index:99996;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;padding:20px;direction:rtl}"+
+"#tutn .c{width:min(92vw,360px);background:linear-gradient(#17497f,#0e2f58);border:3px solid #c9922f;border-radius:18px;padding:20px 18px;text-align:center;color:#fff;box-shadow:0 6px 24px #000c}"+
+"#tutn h2{margin:0 0 8px;color:#ffe0a0;font-size:22px}#tutn p{margin:0 0 12px;font-size:15px;line-height:1.6}"+
+"#tutn input{width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:2px solid #c9922f;background:#0a1d36;color:#fff;font:700 18px inherit;text-align:center}"+
+"#tutn .m{min-height:20px;color:#ff9a8a;font-size:13px;margin:6px 0}#tutn button{width:100%;padding:12px;border:0;border-radius:12px;background:linear-gradient(#ffb93f,#f08a14);color:#3a2000;font:900 18px inherit;cursor:pointer}#tutn button:disabled{opacity:.6}";
+document.head.appendChild(st);
+function $$(i){return document.getElementById(i)}
+function key(){return window.__cu&&__cu.id?"tut2_"+__cu.id:null}
+function get(){try{return localStorage.getItem(key())}catch(e){return null}}
+function set(v){try{localStorage.setItem(key(),v)}catch(e){}}
+function clr(){if(TD){TD.remove();TD=null}}
+function spot(el,text,pos){
+  if(!TD){TD=document.createElement("div");TD.id="tutd";TD.innerHTML="<div class='tb' data-k='t'></div><div class='tb' data-k='b'></div><div class='tb' data-k='l'></div><div class='tb' data-k='r'></div><div class='tr'></div><div class='tbub'></div>";document.body.appendChild(TD)}
+  var W=window.innerWidth,H=window.innerHeight,r=el?el.getBoundingClientRect():{left:W/2,right:W/2,top:H/2,bottom:H/2,width:0,height:0};
+  var pd=el?7:0,L=r.left-pd,R=r.right+pd,T=r.top-pd,B=r.bottom+pd;
+  function box(k,x,y,w,h){var e=TD.querySelector("[data-k='"+k+"']");e.style.cssText="left:"+x+"px;top:"+y+"px;width:"+Math.max(0,w)+"px;height:"+Math.max(0,h)+"px"}
+  box("t",0,0,W,T);box("b",0,B,W,H-B);box("l",0,T,L,B-T);box("r",R,T,W-R,B-T);
+  var ring=TD.querySelector(".tr");ring.style.cssText=el?"left:"+L+"px;top:"+T+"px;width:"+(R-L)+"px;height:"+(B-T)+"px":"display:none";
+  var bub=TD.querySelector(".tbub"),below=(T+B)/2<H*0.5,arrow=below?"👆":"👇";
+  bub.innerHTML=(below?"<i>"+arrow+"</i>":"")+text+(below?"":"<i>"+arrow+"</i>");
+  bub.style.left="0";bub.style.top="0";var bw=bub.offsetWidth,bh=bub.offsetHeight;
+  var x=Math.max(8,Math.min(W-bw-8,(L+R)/2-bw/2)),y=below?Math.min(H-bh-8,B+10):Math.max(8,T-bh-10);
+  if(!el){y=H*0.4}
+  bub.style.left=x+"px";bub.style.top=y+"px";
+}
+function xb(){var w=$$("wh"),x=w&&w.querySelector(".popx");if(x&&x.getBoundingClientRect().width>0)return x;return $$("whx")}
+function modalOn(){var m=$$("modal");return m&&m.classList.contains("on")}
+function popOn(){var w=$$("wh");return w&&w.classList.contains("on")}
+function firstBtn(root){var b=root&&root.querySelector("button");return b}
+function other(){
+  if(modalOn()){var b=$$("ok")||$$("box").querySelector(".opt,button");spot(b,$$("ok")?"اضغط «موافق»":"اضغط للمتابعة");return true}
+  return false;
+}
+function fade(){
+  if(faded)return;faded=true;holdUntil=Date.now()+1500;
+  fadeEl=document.createElement("div");fadeEl.id="tutf";document.body.appendChild(fadeEl);
+  requestAnimationFrame(function(){fadeEl.style.opacity="1"});
+  setTimeout(function(){fadeEl.style.opacity="0"},750);
+  setTimeout(function(){if(fadeEl){fadeEl.remove();fadeEl=null}},1400);
+}
+function hasFish(){try{return Object.keys(FISH).some(function(x){return S[FISH[x].key]>0})}catch(e){return false}}
+function finish(){set("done");clr();if(nameEl){nameEl.remove();nameEl=null}try{toast("أحسنت! أنت الآن جاهز للصيد 🎉")}catch(e){}}
+function nameStep(){
+  clr();if(nameEl)return;
+  nameEl=document.createElement("div");nameEl.id="tutn";
+  nameEl.innerHTML="<div class='c'><h2>أهلاً بك في هامور 360 🎣</h2><p>اختر الاسم الذي تريد أن تلعب به</p><input id='tutin' maxlength='16' autocomplete='off' placeholder='اسمك في اللعبة'><div class='m' id='tutm'></div><button id='tutok'>موافق</button></div>";
+  document.body.appendChild(nameEl);
+  var go=function(){
+    if(busyName)return;var nm=$$("tutin").value.replace(/\s+/g," ").trim();
+    if(nm.length<2||nm.length>16){$$("tutm").textContent="الاسم من 2 إلى 16 حرفًا";return}
+    if(/[<>&"'\\]/.test(nm)){$$("tutm").textContent="الاسم يحتوي رموزًا غير مسموحة";return}
+    busyName=true;$$("tutok").disabled=true;$$("tutm").textContent="";
+    var done=function(){busyName=false;if(nameEl){nameEl.remove();nameEl=null}try{drawProfile()}catch(e){}};
+    if(window.api&&window.SRV){window.api("set_profile",{p_name:nm,p_avatar:null}).then(function(s){applyServer(s);done()}).catch(function(e){busyName=false;var b=$$("tutok");if(b)b.disabled=false;var m=$$("tutm");if(m)m.textContent=(e&&e.message)||"تعذّر حفظ الاسم، حاول مرة أخرى"})}
+    else{S.profile={name:nm,avatar:(S.profile&&S.profile.avatar)||""};try{save()}catch(e){}done()}
+  };
+  $$("tutok").onclick=go;$$("tutin").onkeydown=function(e){if(e.key==="Enter")go()};
+  setTimeout(function(){var i=$$("tutin");if(i)i.focus()},300);
+}
+function tick(){
+  try{
+    if(!window.S||S.pid===undefined||!window.__cu||!__cu.id||!S.b)return;
+    var v=get();
+    if(v==="done")return;
+    var nm=S.profile&&S.profile.name;
+    if(v===null){if(nm||S.first){set("done");return}set("1");v="1"}
+    if(!nm){nameStep();return}
+    if(nameEl){nameEl.remove();nameEl=null}
+    if(Date.now()<holdUntil){clr();return}
+    var b0=S.b[0],w=$$("wh"),boat=els&&els[0]&&els[0].b;
+    var mkOpen=popOn()&&w.querySelector(".mk-ship"),whOpen=popOn()&&w.querySelector(".mk-ware");
+    if(v==="1"){
+      if(!b0||!b0.own){clr();return}
+      if(b0.p==="idle"){
+        if(modalOn()){var m1=$$("m1");if(m1)spot(m1,"اضغط «اذهب للصيد»");else other();return}
+        if(popOn()){spot(xb(),"اضغط ✕ للإغلاق");return}
+        spot(boat,"اضغط هنا على القارب واذهب إلى الصيد");return;
+      }
+      if(modalOn()){other();return}
+      if(!faded){fade();return}
+      if(mkOpen){sawMk=true;spot(xb(),"من هنا يمكنك شراء السفن أو تطوير أسطولك.<br>اضغط ✕ للخروج");return}
+      if(popOn()){spot(xb(),"اضغط ✕ للإغلاق");return}
+      if(sawMk){set("2");v="2"}
+      else{spot($$("shop"),"اضغط هنا لدخول سوق السفن");return}
+    }
+    if(v==="2"){
+      if(!fillSent){fillSent=true;if(window.api)window.api("tutorial_fill",{}).then(function(s){applyServer(s);try{render()}catch(e){}}).catch(function(){})}
+      if(b0.p==="idle"&&!busy[0]){set("3");v="3"}
+      else{
+        if(modalOn()){var m=$$("m1");if(m)spot(m,"اضغط «أوقف الصيد»");else other();return}
+        if(popOn()){spot(xb(),"اضغط ✕ للإغلاق");return}
+        if(busy[0]){clr();return}
+        spot(boat,"السفينة امتلأت!<br>اضغط عليها لإيقاف الصيد");return;
+      }
+    }
+    if(v==="3"){
+      if(modalOn()){other();return}
+      if(popOn()&&w.classList.contains("sale")){saleSeen=true;spot($$("r2"),"ممتاز! بعت صيدك وحصلت على الذهب.<br>اضغط للعودة إلى المحيط");return}
+      if(whOpen){
+        if(hasFish()){spot($$("sa"),"هنا مستودع صيدك.<br>اضغط «بيع الكل» لتبيع سمكك");return}
+        spot($$("bkb"),"اضغط «رجوع» للعودة إلى الشاشة الرئيسية");return;
+      }
+      if(popOn()){spot(xb(),"اضغط ✕ للإغلاق");return}
+      if(saleSeen||!hasFish()){finish();return}
+      spot($$("house"),"الصيد في المستودع.<br>اضغط هنا لتدخل المستودع وتبيعه");return;
+    }
+  }catch(e){}
+}
+setInterval(tick,150);
+})();
 </script>
 </body>
 </html>
