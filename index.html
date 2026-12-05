@@ -6899,5 +6899,25 @@ setTimeout(function(){
 },8000);
 }catch(e){}})();
 </script>
+<script>
+(function(){try{
+if(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)return;
+try{if(localStorage.getItem("a2hs_done"))return}catch(e){}
+var ev=null,shown=false,t0=Date.now();
+function show(){
+  if(shown||!ev||document.getElementById("a2h"))return;shown=true;
+  var d=document.createElement("div");d.id="a2h";
+  d.style.cssText="position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,420px);z-index:99999;direction:rtl;text-align:right;color:#fff;font-family:inherit;padding:14px 16px 14px 44px;border-radius:16px;background:linear-gradient(rgba(26,30,38,.92),rgba(10,13,18,.94));border:2px solid #d9a93a;box-shadow:0 0 0 1px #4a2a00,0 10px 40px #000a,inset 0 1px 0 #ffffff26;font-size:14px;line-height:1.6";
+  d.innerHTML="<b style='color:#ffd166;display:block;font-size:15px;margin-bottom:6px'>ثبّت اللعبة على شاشتك الرئيسية</b>تفتح كتطبيق بملء الشاشة وبدون شريط المتصفح.<br><button id='a2hi' style='margin-top:8px;padding:8px 22px;border:1px solid #ffd166;border-radius:12px;background:linear-gradient(#ffb23a,#e87a00);color:#fff;font-weight:800;font-family:inherit;font-size:14px;cursor:pointer'>تثبيت</button><button id='a2hx' aria-label='إغلاق' style='position:absolute;left:8px;top:8px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:16px;cursor:pointer'>✕</button>";
+  document.body.appendChild(d);
+  function done(){try{localStorage.setItem("a2hs_done","1")}catch(e){}d.remove()}
+  d.querySelector("#a2hx").onclick=done;
+  d.querySelector("#a2hi").onclick=function(){var e=ev;ev=null;d.remove();try{e.prompt();e.userChoice.then(function(c){if(c&&c.outcome==="accepted"){try{localStorage.setItem("a2hs_done","1")}catch(x){}}})}catch(x){}};
+  setTimeout(function(){if(d.parentNode)d.remove()},25000);
+}
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;setTimeout(show,Math.max(500,8000-(Date.now()-t0)))});
+window.addEventListener("appinstalled",function(){var d=document.getElementById("a2h");if(d)d.remove();try{localStorage.setItem("a2hs_done","1")}catch(e){}});
+}catch(e){}})();
+</script>
 </body>
 </html>
