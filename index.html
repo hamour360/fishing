@@ -3658,7 +3658,7 @@ function settingsScreen(){
   w.innerHTML="<div class='pfp set'>"+
     "<div class='pfrow' style='gap:12px'><button type='button' class='sndb' id='sndm' aria-label='الصوت'>"+(SND_MUTE?SPK_OFF:SPK_SVG)+"</button>"+
     "<input type='range' id='sndv' dir='ltr' min='0' max='100' step='5' value='"+Math.round(SND_VOL*100)+"' style='flex:1;min-width:0' aria-label='مستوى الصوت'><b id='sndp' dir='ltr' style='width:52px;text-align:left'>"+Math.round(SND_VOL*100)+"%</b></div>"+
-    (window.cloudChangePw?"<button class='pfbtn' id='cpw'>إعادة تعيين كلمة السر</button>":"")+
+    (window.cloudChangePw?"<button class='pfbtn' id='cpw'>إعادة تعيين كلمة السر</button>":"")+(window.a2hCan&&window.a2hCan()?"<button class='pfbtn' id='a2hb'>تثبيت التطبيق على الشاشة</button>":"")+
     (window.cloudLogout?"<button class='pflo' id='lgo' aria-label='تسجيل خروج'>تسجيل خروج</button>":"")+(window.cloudAfterDelete&&window.api?"<button class='pflo' id='dla' style='margin-top:8px;background:linear-gradient(#5a1010,#2e0808)'>حذف الحساب</button>":"")+
     (id?"<div class='pfid'><span dir='ltr'>Id:</span><b id='myid'>"+esc(id)+"</b><button id='cpid'>نسخ</button></div>":"")+
     "</div>";
@@ -3670,7 +3670,7 @@ function settingsScreen(){
       window.api("delete_my_account",{}).then(function(){toast("تم حذف الحساب");setTimeout(function(){window.cloudAfterDelete()},600)}).catch(function(e){srvErr(e)});
     });
   };
-  if($("cpw"))$("cpw").onclick=changePwModal;
+  if($("cpw"))$("cpw").onclick=changePwModal;if($("a2hb"))$("a2hb").onclick=function(){window.a2hOpen()};
   function sndSave(){try{localStorage.setItem("fh_vol",String(SND_VOL));localStorage.setItem("fh_mute",SND_MUTE?"1":"0")}catch(e){}sndApply()}
   $("sndm").onclick=function(){SND_MUTE=!SND_MUTE;$("sndm").innerHTML=SND_MUTE?SPK_OFF:SPK_SVG;sndSave()};
   $("sndv").oninput=function(){SND_VOL=(+this.value)/100;$("sndp").textContent=this.value+"%";if(SND_VOL>0&&SND_MUTE){SND_MUTE=false;$("sndm").innerHTML=SPK_SVG}sndSave()};
@@ -6918,6 +6918,27 @@ function show(){
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;setTimeout(show,Math.max(500,8000-(Date.now()-t0)))});
 window.addEventListener("appinstalled",function(){var d=document.getElementById("a2h");if(d)d.remove();try{localStorage.setItem("a2hs_done","1")}catch(e){}});
 }catch(e){}})();
+</script>
+<script>
+(function(){
+window.__a2hEv=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__a2hEv=e});
+window.addEventListener("appinstalled",function(){window.__a2hEv=null});
+var ua=navigator.userAgent||"";
+var ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function standalone(){return !!navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)}
+window.a2hCan=function(){try{if(standalone())return false;if(/; wv\)|Version\/[\d.]+ Chrome\/[\d.]+ Mobile/.test(ua)&&!ios)return false;return /^https?:/.test(location.protocol)||!!window.__a2hForce}catch(e){return false}};
+window.a2hOpen=function(){
+  var e=window.__a2hEv;
+  if(e){window.__a2hEv=null;try{e.prompt()}catch(x){}return}
+  var steps=ios?"من متصفح <b>Safari</b> اضغط زر المشاركة <b>⬆︎</b> ثم اختر <b>إضافة إلى الشاشة الرئيسية</b> ثم <b>إضافة</b>.":"من متصفح <b>Chrome</b> اضغط قائمة <b>⋮</b> ثم اختر <b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b>.";
+  var bx=document.getElementById("box"),md=document.getElementById("modal");if(!bx||!md)return;
+  bx.className="box dark um";
+  bx.innerHTML="<h2>تثبيت اللعبة</h2><div style='text-align:center;line-height:1.9;padding:4px 6px 10px'>"+steps+"<br>لتفتح كتطبيق بملء الشاشة.</div><button class='opt' id='a2hok'>حسنًا</button>";
+  md.className="modal on";
+  document.getElementById("a2hok").onclick=function(){md.className="modal"};
+};
+})();
 </script>
 </body>
 </html>
