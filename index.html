@@ -1800,6 +1800,13 @@ window.cloudLogout=async function(){
   try{localStorage.removeItem("fish4");localStorage.removeItem("fish4_owner")}catch(e){}
   location.reload();
 };
+window.cloudAfterDelete=async function(){
+  if(tm){clearTimeout(tm);tm=null}
+  pend=false;CU=null;
+  try{await sb.auth.signOut()}catch(e){}
+  try{Object.keys(localStorage).forEach(function(k){if(k==="fish4"||k==="fish4_owner"||k.indexOf("tut2_")===0||k.indexOf("sb-")===0)localStorage.removeItem(k)})}catch(e){}
+  location.reload();
+};
 document.addEventListener("visibilitychange",function(){
   if(document.visibilityState==="hidden"&&CU&&pend){if(tm){clearTimeout(tm);tm=null}push()}
 });
@@ -3622,12 +3629,17 @@ function settingsScreen(){
     "<div class='pfrow' style='gap:12px'><button type='button' class='sndb' id='sndm' aria-label='الصوت'>"+(SND_MUTE?SPK_OFF:SPK_SVG)+"</button>"+
     "<input type='range' id='sndv' dir='ltr' min='0' max='100' step='5' value='"+Math.round(SND_VOL*100)+"' style='flex:1;min-width:0' aria-label='مستوى الصوت'><b id='sndp' dir='ltr' style='width:52px;text-align:left'>"+Math.round(SND_VOL*100)+"%</b></div>"+
     (window.cloudChangePw?"<button class='pfbtn' id='cpw'>إعادة تعيين كلمة السر</button>":"")+
-    (window.cloudLogout?"<button class='pflo' id='lgo' aria-label='تسجيل خروج'>تسجيل خروج</button>":"")+
+    (window.cloudLogout?"<button class='pflo' id='lgo' aria-label='تسجيل خروج'>تسجيل خروج</button>":"")+(window.cloudAfterDelete&&window.api?"<button class='pflo' id='dla' style='margin-top:8px;background:linear-gradient(#5a1010,#2e0808)'>حذف الحساب</button>":"")+
     (id?"<div class='pfid'><span dir='ltr'>Id:</span><b id='myid'>"+esc(id)+"</b><button id='cpid'>نسخ</button></div>":"")+
     "</div>";
   w.className="wh on fb";
   if($("cpid"))$("cpid").onclick=function(){copyText(String(id),function(ok){toast(ok?"تم نسخ المعرّف":"تعذّر النسخ")})};
   if($("lgo"))$("lgo").onclick=function(){window.cloudLogout()};
+  if($("dla"))$("dla").onclick=function(){
+    ask("سيتم حذف الحساب نهائيًا ولا يمكن استعادته. هل أنت متأكد؟","حذف الحساب نهائيًا",function(){
+      window.api("delete_my_account",{}).then(function(){toast("تم حذف الحساب");setTimeout(function(){window.cloudAfterDelete()},600)}).catch(function(e){srvErr(e)});
+    });
+  };
   if($("cpw"))$("cpw").onclick=changePwModal;
   function sndSave(){try{localStorage.setItem("fh_vol",String(SND_VOL));localStorage.setItem("fh_mute",SND_MUTE?"1":"0")}catch(e){}sndApply()}
   $("sndm").onclick=function(){SND_MUTE=!SND_MUTE;$("sndm").innerHTML=SND_MUTE?SPK_OFF:SPK_SVG;sndSave()};
@@ -6775,6 +6787,29 @@ function tick(){
   }catch(e){}
 }
 setInterval(tick,150);
+})();
+</script>
+<script>
+/* نجمة المهام المكتملة */
+(function(){
+var fetching=false,lastF=0;
+function poll(){
+  if(!window.api||!window.__cu||typeof S==="undefined"||S.pid===undefined||fetching)return;
+  fetching=true;lastF=Date.now();
+  window.api("tasks_state",{}).then(function(r){if(r&&r.tasks){TK=r;TKAT=Date.now()}}).catch(function(){}).then(function(){fetching=false});
+}
+function paint(){
+  try{
+    var b=document.querySelector('.dock button[data-n="المهام"]');if(!b)return;
+    var st=document.getElementById("tkdock");
+    if(!st){st=document.createElement("img");st.id="tkdock";st.src=STARIMG;st.alt="";b.appendChild(st)}
+    var ok=!!(TK&&TK.tasks&&TK.tasks.some(function(t){return !t.claimed&&t.progress>=t.target}));
+    st.className="nstar dkstar"+(ok?" on":"");
+  }catch(e){}
+}
+setInterval(paint,1500);
+setInterval(function(){if(Date.now()-lastF>20000)poll()},5000);
+setTimeout(poll,4000);
 })();
 </script>
 </body>
