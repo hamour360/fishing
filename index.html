@@ -3241,7 +3241,8 @@ function gemBuy(id,btn){
     btn.disabled=false;
     if(r.error||!r.data||!r.data.url){toast("تعذّر فتح صفحة الدفع");return}
     GEMWAIT=true;
-    window.open(r.data.url,"_blank");
+    var isIos=/iPad|iPhone|iPod/.test(navigator.userAgent||"")||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+    if(isIos){location.assign(r.data.url)}else{window.open(r.data.url,"_blank")}
   }).catch(function(){btn.disabled=false;toast("تعذّر فتح صفحة الدفع")});
 }
 var GEMWAIT=false;
