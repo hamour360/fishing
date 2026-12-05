@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="هامور 360"><meta name="theme-color" content="#0a0c12"><meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="icon" type="image/png" href="assets/icon-192.png">
+<script>try{if("serviceWorker" in navigator&&/^https?:/.test(location.protocol)&&location.hostname.indexOf("claude")<0)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}catch(e){}</script>
 <title>هامور 360</title>
 <style>
 :root{--bg:#f3e7cf;--ink:#2b2118;--panel:#f6e6c4;--edge:#6b4423;--acc:#b5462a;--gold:#e3a72f;
@@ -6877,6 +6880,24 @@ function all(){chk("bgvid");chk("bgvid2")}
 setInterval(all,1500);
 ["visibilitychange","pageshow","focus","resume"].forEach(function(ev){(ev==="focus"?window:document).addEventListener(ev,function(){setTimeout(all,200);setTimeout(all,1200)})});
 })();
+</script>
+<script>
+(function(){try{
+var ua=navigator.userAgent||"",ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+if(!ios||navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches))return;
+try{if(localStorage.getItem("a2hs_done"))return}catch(e){}
+var st=document.createElement("style");
+st.textContent="#a2h{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,420px);z-index:99999;direction:rtl;text-align:right;color:#fff;font-family:inherit;padding:14px 16px 14px 44px;border-radius:16px;background:linear-gradient(rgba(26,30,38,.92),rgba(10,13,18,.94));border:2px solid #d9a93a;box-shadow:0 0 0 1px #4a2a00,0 10px 40px #000a,inset 0 1px 0 #ffffff26;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:14px;line-height:1.6}#a2h b{color:#ffd166;display:block;font-size:15px;margin-bottom:2px}#a2h u{text-decoration:none;display:inline-block;padding:0 6px;border-radius:6px;background:rgba(255,255,255,.18);color:#ffd166;font-weight:700}#a2h button{position:absolute;left:8px;top:8px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:16px;cursor:pointer}";
+document.head.appendChild(st);
+setTimeout(function(){
+  if(document.getElementById("a2h"))return;
+  var d=document.createElement("div");d.id="a2h";
+  d.innerHTML="<b>ثبّت اللعبة على شاشتك الرئيسية</b>من متصفح <u>Safari</u> اضغط زر المشاركة <u>⬆︎</u> ثم اختر <u>إضافة إلى الشاشة الرئيسية</u> لتفتح كتطبيق بملء الشاشة.<button aria-label='إغلاق'>✕</button>";
+  d.querySelector("button").onclick=function(){try{localStorage.setItem("a2hs_done","1")}catch(e){}d.remove()};
+  document.body.appendChild(d);
+  setTimeout(function(){if(d.parentNode)d.remove()},20000);
+},8000);
+}catch(e){}})();
 </script>
 </body>
 </html>
